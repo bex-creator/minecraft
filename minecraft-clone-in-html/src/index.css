@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: "Courier New", ui-monospace, Menlo, Consolas, monospace;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  display: block;
+}
+
+.px {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mc-text {
+  color: #fff;
+  text-shadow: 2px 2px 0 #3a3a3a;
+}
+
+.mc-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #333;
+  background: #7d7d7d;
+  border: 3px solid #000;
+  box-shadow: inset 3px 3px 0 #b6b6b6, inset -3px -3px 0 #4a4a4a;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+.mc-btn:hover {
+  background: #6f7fb8;
+  box-shadow: inset 3px 3px 0 #a8b6ee, inset -3px -3px 0 #3d4a82;
+}
+.mc-btn:active {
+  background: #5b6aa0;
+}
+.mc-btn.green {
+  background: #5a9a3a;
+  box-shadow: inset 3px 3px 0 #94d46c, inset -3px -3px 0 #356a1f;
+}
+.mc-btn.green:hover {
+  background: #6cb447;
+}
+.mc-btn.red {
+  background: #a04040;
+  box-shadow: inset 3px 3px 0 #e07a7a, inset -3px -3px 0 #6a2020;
+}
+.mc-btn.red:hover {
+  background: #bd5252;
+}
+.mc-btn.sel {
+  background: #4f8f35;
+  box-shadow: inset 3px 3px 0 #86c862, inset -3px -3px 0 #2d5c1c;
+}
+
+.mc-panel {
+  background: #c6c6c6;
+  border: 4px solid #000;
+  box-shadow: inset 4px 4px 0 #fff, inset -4px -4px 0 #555;
+  padding: 14px;
+  color: #3f3f3f;
+}
+.mc-dark {
+  background: rgba(20, 20, 24, 0.88);
+  border: 4px solid #000;
+  box-shadow: inset 3px 3px 0 #555, inset -3px -3px 0 #222;
+  padding: 18px;
+  color: #fff;
+}
+
+.mc-slot {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: #8b8b8b;
+  border: 2px solid;
+  border-color: #373737 #fff #fff #373737;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mc-slot:hover {
+  background: #a9a9c8;
+}
+.mc-slot img {
+  width: 32px;
+  height: 32px;
+}
+.mc-slot .cnt {
+  position: absolute;
+  right: 2px;
+  bottom: 0px;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #222;
+  pointer-events: none;
+}
+.mc-slot .dur {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 3px;
+  background: #000;
+  pointer-events: none;
+}
+
+.hot-slot {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  background: rgba(30, 30, 30, 0.6);
+  border: 3px solid #3b3b3b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hot-slot.active {
+  border-color: #f2f2f2;
+  box-shadow: 0 0 0 2px #000;
+  background: rgba(90, 90, 90, 0.7);
+}
+.hot-slot img {
+  width: 34px;
+  height: 34px;
+}
+
+.title-logo {
+  font-size: clamp(40px, 9vw, 92px);
+  letter-spacing: 4px;
+  line-height: 1;
+  color: #d9d9d9;
+  text-shadow:
+    1px 1px 0 #999,
+    2px 2px 0 #888,
+    3px 3px 0 #777,
+    4px 4px 0 #666,
+    5px 5px 0 #555,
+    6px 6px 0 #444,
+    7px 7px 0 #333,
+    8px 8px 0 #222,
+    10px 12px 14px rgba(0, 0, 0, 0.6);
+  font-weight: 900;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #5a9a3a;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 10px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #555;
+  border: 2px solid #222;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: #222;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+}
+.floaty {
+  animation: floaty 2.5s ease-in-out infinite;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fadein {
+  animation: fadein 0.25s ease-out;
+}
